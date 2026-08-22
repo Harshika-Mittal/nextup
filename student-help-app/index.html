@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextUp - Student Help App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Use Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i class='bx bxs-graduation'></i>
+                <span>NextUp</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class='bx bxs-dashboard'></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class='bx bx-task'></i> Assignments</a>
+                <a href="#" class="nav-item"><i class='bx bx-calendar'></i> Schedule</a>
+                <a href="#" class="nav-item"><i class='bx bx-book-bookmark'></i> Study Materials</a>
+                <a href="#" class="nav-item"><i class='bx bx-cog'></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Student&background=0D8ABC&color=fff" alt="User Avatar" class="avatar">
+                <div class="user-info">
+                    <h4>Hey, Student!</h4>
+                    <p>Keep up the good work</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar glass">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search assignments, materials...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn glass"><i class='bx bx-bell'></i></button>
+                    <button class="icon-btn glass"><i class='bx bx-message-square-dots'></i></button>
+                </div>
+            </header>
+
+            <section class="dashboard-grid">
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Active Tasks</p>
+                        </div>
+                        <div class="stat-icon orange-glow"><i class='bx bx-task'></i></div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Due Today</p>
+                        </div>
+                        <div class="stat-icon red-glow"><i class='bx bx-time-five'></i></div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <h3>A</h3>
+                            <p>Average Grade</p>
+                        </div>
+                        <div class="stat-icon green-glow"><i class='bx bx-trending-up'></i></div>
+                    </div>
+                </div>
+
+                <!-- Main Layout -->
+                <div class="content-row">
+                    <!-- Left Column -->
+                    <div class="left-column">
+                        <!-- Progress Tracking -->
+                        <div class="progress-section glass">
+                            <div class="section-header">
+                                <h2>Weekly Progress</h2>
+                                <button class="btn-text">View Details <i class='bx bx-chevron-right'></i></button>
+                            </div>
+                            <div class="progress-grid">
+                                <div class="progress-item">
+                                    <div class="progress-ring" data-progress="85">
+                                        <svg width="100" height="100">
+                                            <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                                            <circle class="ring-fill blue-ring" cx="50" cy="50" r="40"></circle>
+                                        </svg>
+                                        <div class="ring-text">85%</div>
+                                    </div>
+                                    <p>Math</p>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-ring" data-progress="60">
+                                        <svg width="100" height="100">
+                                            <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                                            <circle class="ring-fill purple-ring" cx="50" cy="50" r="40"></circle>
+                                        </svg>
+                                        <div class="ring-text">60%</div>
+                                    </div>
+                                    <p>Science</p>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-ring" data-progress="92">
+                                        <svg width="100" height="100">
+                                            <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                                            <circle class="ring-fill green-ring" cx="50" cy="50" r="40"></circle>
+                                        </svg>
+                                        <div class="ring-text">92%</div>
+                                    </div>
+                                    <p>English</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assignments List -->
+                        <div class="assignments-section glass">
+                            <div class="section-header">
+                                <h2>Upcoming Assignments</h2>
+                                <button class="btn-primary" id="add-task-btn"><i class='bx bx-plus'></i> Add New</button>
+                            </div>
+                            <ul class="task-list" id="task-list">
+                                <!-- Tasks populated via JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="right-column">
+                        <!-- Do Now Actions -->
+                        <div class="do-now-section glass">
+                            <h2>Do Now Actions</h2>
+                            <div class="do-now-actions">
+                                <button class="action-card blue-gradient">
+                                    <i class='bx bx-timer'></i>
+                                    <span>Start Pomodoro</span>
+                                    <small class="shortcut-hint">P</small>
+                                </button>
+                                <button class="action-card purple-gradient">
+                                    <i class='bx bx-brain'></i>
+                                    <span>Focus Mode</span>
+                                    <small class="shortcut-hint">F</small>
+                                </button>
+                                <button class="action-card orange-gradient">
+                                    <i class='bx bx-edit-alt'></i>
+                                    <span>Quick Note</span>
+                                    <small class="shortcut-hint">N</small>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Schedule Reminder -->
+                        <div class="schedule-section glass">
+                            <div class="section-header">
+                                <h2>Next Class</h2>
+                            </div>
+                            <div class="class-card">
+                                <div class="class-time">10:30 AM</div>
+                                <div class="class-details">
+                                    <h4>Advanced Physics</h4>
+                                    <p>Room 302 • Prof. Smith</p>
+                                </div>
+                                <div class="class-status in-progress">Starting in 15m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h2>Add New Assignment</h2>
+                <button class="close-modal"><i class='bx bx-x'></i></button>
+            </div>
+            <form id="add-task-form">
+                <div class="form-row">
+                    <label>Task Title</label>
+                    <input type="text" id="task-title" required placeholder="e.g. History Essay">
+                </div>
+                <div class="form-row">
+                    <label>Subject</label>
+                    <select id="task-subject">
+                        <option value="math">Mathematics</option>
+                        <option value="science">Science</option>
+                        <option value="history">History</option>
+                        <option value="english">English</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn-primary w-100">Save Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
